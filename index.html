@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Allocation Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">OPERATING SYSTEMS • PROJECT</p>
+        <h1>Memory Allocation Simulator</h1>
+        <p class="subtitle">Explore how operating systems allocate and release memory.</p>
+      </div>
+      <span class="status"><i></i> C++ ENGINE</span>
+    </header>
+
+    <section class="stats">
+      <article class="stat"><span>Total Memory</span><strong id="totalStat">1000 KB</strong></article>
+      <article class="stat"><span>Used Memory</span><strong id="usedStat">0 KB</strong></article>
+      <article class="stat"><span>Free Memory</span><strong id="freeStat">1000 KB</strong></article>
+      <article class="stat"><span>Utilization</span><strong id="usageStat">0%</strong></article>
+    </section>
+
+    <section class="panel controls">
+      <div class="section-heading">
+        <div><p class="eyebrow">CONTROL CENTER</p><h2>Configure memory</h2></div>
+        <button id="resetBtn" class="button secondary">Reset simulator</button>
+      </div>
+      <div class="form-grid">
+        <label>Memory size (KB)
+          <input id="memorySize" type="number" min="1" max="1000000" value="1000">
+        </label>
+        <label>Allocation algorithm
+          <select id="algorithm">
+            <option>First Fit</option>
+            <option>Best Fit</option>
+            <option>Worst Fit</option>
+          </select>
+        </label>
+      </div>
+      <div class="process-form">
+        <label>Process name
+          <input id="processName" type="text" maxlength="18" placeholder="e.g. P1">
+        </label>
+        <label>Process size (KB)
+          <input id="processSize" type="number" min="1" placeholder="e.g. 200">
+        </label>
+        <button id="allocateBtn" class="button primary">+ Allocate process</button>
+      </div>
+      <p id="message" class="message" role="status">Ready. Add a process to begin.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">LIVE VIEW</p><h2>Memory blocks</h2></div>
+        <span class="legend"><span class="key used"></span> Allocated <span class="key free"></span> Free</span>
+      </div>
+      <div id="memoryBlocks" class="memory-blocks">
+        <div class="memory-segment free-segment" style="flex:1000"><strong>FREE</strong><span>1000 KB</span></div>
+      </div>
+      <div class="scale"><span>0 KB</span><span id="endScale">1000 KB</span></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">PROCESS MANAGEMENT</p><h2>Allocated processes</h2></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Process</th><th>Start address</th><th>Size</th><th>Action</th></tr></thead>
+          <tbody id="processTable"><tr><td colspan="4" class="empty">No processes allocated yet.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <footer>Memory Allocation Simulator <span>Built with C++ and WebAssembly</span></footer>
+  </main>
+  <script src="memory.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
